@@ -9,7 +9,7 @@ MAX_NAME_LENGTH: int = 100
 # A mark >= the threshold earns the grade. Anything below the lowest
 # threshold earns FAILING_GRADE.
 GRADE_THRESHOLDS: tuple[tuple[int, str], ...] = (
-    (95, "A"),
+    (90, "A"),
     (80, "B"),
     (70, "C"),
     (60, "D"),
