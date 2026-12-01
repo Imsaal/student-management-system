@@ -1,0 +1,224 @@
+{
+  "info": {
+    "name": "Student Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. POST create student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/students",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "students"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ayesha Khan\",\n  \"mark\": 92\n}"
+        }
+      },
+      "description": ""
+    },
+    {
+      "name": "2. GET list students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/students",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "students"
+          ]
+        }
+      },
+      "description": ""
+    },
+    {
+      "name": "3. PUT update student 1",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/students/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "students",
+            "1"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ayesha Khan\",\n  \"mark\": 95\n}"
+        }
+      },
+      "description": ""
+    },
+    {
+      "name": "4. DELETE student 1",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/students/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "students",
+            "1"
+          ]
+        }
+      },
+      "description": ""
+    },
+    {
+      "name": "5. ERROR - POST mark out of range (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/students",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "students"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Zara\",\n  \"mark\": 150\n}"
+        }
+      },
+      "description": ""
+    },
+    {
+      "name": "6. ERROR - PUT missing student (404)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/students/99",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "students",
+            "99"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Ghost\",\n  \"mark\": 50\n}"
+        }
+      },
+      "description": ""
+    },
+    {
+      "name": "7. GET /process sequential",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/process?mode=sequential",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "process"
+          ],
+          "query": [
+            {
+              "key": "mode",
+              "value": "sequential"
+            }
+          ]
+        }
+      },
+      "description": ""
+    },
+    {
+      "name": "8. GET /process threaded",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/process?mode=threaded",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "process"
+          ],
+          "query": [
+            {
+              "key": "mode",
+              "value": "threaded"
+            }
+          ]
+        }
+      },
+      "description": ""
+    },
+    {
+      "name": "9. GET /process asyncio",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/process?mode=asyncio",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "process"
+          ],
+          "query": [
+            {
+              "key": "mode",
+              "value": "asyncio"
+            }
+          ]
+        }
+      },
+      "description": ""
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000"
+    }
+  ]
+}

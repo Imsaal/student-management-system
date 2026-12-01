@@ -6,7 +6,7 @@ and a concurrency experiment (sequential vs threaded vs asyncio).
 
 **Author:** Imsaal Sikandar – Air University, Kamra  
 **Course:** Software Construction and Development Lab (Instructor: Mr. Danish Munir)  
-**Status:** baseline version only  
+**Status:** refactored version with tests and CI  
 
 ## Project layout
 ```

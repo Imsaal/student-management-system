@@ -1,0 +1,20 @@
+flowchart LR
+    U(["👤 Department Staff<br/>(browser or Postman user)"])
+    subgraph SYS["Student Management System"]
+        direction TB
+        UC1([Add student])
+        UC2([View student list])
+        UC3([Update student])
+        UC4([Delete student])
+        UC5([See calculated grade])
+        UC6([Run backend processing<br/>?mode= sequential / threaded / asyncio])
+        UC7([Validate name and mark])
+    end
+    U --- UC1
+    U --- UC2
+    U --- UC3
+    U --- UC4
+    U --- UC6
+    UC2 -. include .-> UC5
+    UC1 -. include .-> UC7
+    UC3 -. include .-> UC7

@@ -1,0 +1,45 @@
+### POST /students  body: {"name":"Ayesha Khan","mark":92}
+Status: 201
+{"grade":"A","id":1,"mark":92,"name":"Ayesha Khan"}
+
+
+### POST /students  body: {"name":"Bilal Ahmed","mark":67.5}
+Status: 201
+{"grade":"D","id":2,"mark":67.5,"name":"Bilal Ahmed"}
+
+
+### GET /students
+Status: 200
+[{"grade":"A","id":1,"mark":92,"name":"Ayesha Khan"},{"grade":"D","id":2,"mark":67.5,"name":"Bilal Ahmed"}]
+
+
+### PUT /students/2  body: {"name":"Bilal Ahmed","mark":81}
+Status: 200
+{"grade":"B","id":2,"mark":81,"name":"Bilal Ahmed"}
+
+
+### DELETE /students/1
+Status: 200
+{"id":1,"message":"Student deleted."}
+
+
+### GET /students
+Status: 200
+[{"grade":"B","id":2,"mark":81,"name":"Bilal Ahmed"}]
+
+
+### POST /students  body: {"name":"Zara","mark":150}
+Status: 400
+{"error":"'mark' must be between 0 and 100."}
+
+
+### PUT /students/99  body: {"name":"Ghost","mark":50}
+Status: 404
+{"error":"Student not found."}
+
+
+### GET /process?mode=banana
+Status: 400
+{"error":"Query parameter 'mode' must be one of: sequential, threaded, asyncio."}
+
+
