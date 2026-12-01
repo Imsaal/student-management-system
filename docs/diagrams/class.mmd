@@ -1,0 +1,65 @@
+classDiagram
+    direction TB
+    class Student {
+        +int id
+        +str name
+        +float mark
+        +grade() str
+        +to_dict() dict
+    }
+    class InMemoryStudentRepository {
+        -dict students
+        -int next_id
+        -Lock lock
+        +add(name, mark) Student
+        +list_all() list~Student~
+        +get(student_id) Student
+        +update(student_id, name, mark) Student
+        +delete(student_id) bool
+    }
+    class StudentService {
+        -repository
+        +create(payload) Student
+        +list_students() list~Student~
+        +get(student_id) Student
+        +update(student_id, payload) Student
+        +delete(student_id) None
+    }
+    class StudentRoutes {
+        <<Flask Blueprint>>
+        +GET /students
+        +POST /students
+        +PUT /students/id
+        +DELETE /students/id
+        +GET /process
+    }
+    class Validation {
+        <<module>>
+        +validate_name(name) str
+        +validate_mark(mark) float
+    }
+    class Grading {
+        <<module>>
+        +calculate_grade(mark) str
+    }
+    class Processing {
+        <<module>>
+        +run_sequential(snapshot) list
+        +run_threaded(snapshot) list
+        +run_asyncio(snapshot) list
+        +run_mode(mode) tuple
+    }
+    class ValidationError
+    class StudentNotFoundError
+    StudentRoutes --> StudentService : calls
+    StudentRoutes --> Processing : calls
+    StudentService --> InMemoryStudentRepository : uses
+    StudentService ..> Validation : validates with
+    InMemoryStudentRepository "1" o-- "*" Student : stores
+    Student ..> Grading : grade from
+    Grading ..> Validation : checks mark
+    Processing ..> Grading : grade job
+    Validation ..> ValidationError : raises
+    StudentService ..> StudentNotFoundError : raises
+    ValidationError --|> ValueError
+    StudentNotFoundError --|> LookupError

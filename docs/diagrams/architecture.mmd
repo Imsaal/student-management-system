@@ -1,0 +1,27 @@
+flowchart LR
+    subgraph CLIENTS["Clients"]
+        B["Browser<br/>index.html + app.js"]
+        P["Postman"]
+    end
+    subgraph FLASK["Flask application (app/)"]
+        R["Routes (Blueprint)<br/>HTTP in / JSON out"]
+        S["StudentService<br/>business logic"]
+        V["validation.py<br/>grading.py"]
+        PR["processing.py<br/>sequential | threaded | asyncio"]
+        REPO["InMemoryStudentRepository<br/>record storage"]
+    end
+    subgraph DEVOPS["Development workflow"]
+        direction LR
+        G["Git + GitHub"]
+        CI["GitHub Actions<br/>python -m unittest"]
+        T["Trello board"]
+    end
+    B -- "fetch() JSON over HTTP" --> R
+    P -- "GET / POST / PUT / DELETE" --> R
+    R -- "/students" --> S
+    R -- "/process?mode=" --> PR
+    S --> V
+    S --> REPO
+    PR --> V
+    G -- "push triggers" --> CI
+    T -. "tracks tasks" .-> G

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Student Management System</h1>
+    <p>Software Construction and Development Lab &mdash; Flask + JSON API</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 id="form-title">Add student</h2>
+      <form id="student-form" novalidate>
+        <input type="hidden" id="student-id">
+        <label>Name
+          <input type="text" id="name" maxlength="100" placeholder="e.g. Ayesha Khan" required>
+        </label>
+        <label>Mark (0&ndash;100)
+          <input type="number" id="mark" min="0" max="100" step="any" placeholder="e.g. 85" required>
+        </label>
+        <div class="actions">
+          <button type="submit" id="save-btn">Add student</button>
+          <button type="button" id="cancel-btn" class="secondary" hidden>Cancel edit</button>
+        </div>
+        <p id="message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Students</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Mark</th><th>Grade</th><th>Actions</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" class="muted">No students yet. Add one above.</p>
+    </section>
+
+    <section class="card">
+      <h2>Backend processing</h2>
+      <p class="muted">Runs four simulated jobs (2&nbsp;s I/O wait each) and reports the server-side time.</p>
+      <div class="actions">
+        <select id="mode">
+          <option value="sequential">sequential</option>
+          <option value="threaded">threaded</option>
+          <option value="asyncio">asyncio</option>
+        </select>
+        <button type="button" id="run-btn">Run</button>
+      </div>
+      <pre id="process-output" class="muted">Choose a mode and press Run.</pre>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

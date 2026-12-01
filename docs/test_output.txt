@@ -1,0 +1,29 @@
+test_delete_missing_student_returns_404 (test_api.StudentApiTests.test_delete_missing_student_returns_404) ... ok
+test_delete_removes_student (test_api.StudentApiTests.test_delete_removes_student) ... ok
+test_ids_are_not_reused_after_delete (test_api.StudentApiTests.test_ids_are_not_reused_after_delete) ... ok
+test_list_starts_empty (test_api.StudentApiTests.test_list_starts_empty) ... ok
+test_post_creates_student_with_unique_ids (test_api.StudentApiTests.test_post_creates_student_with_unique_ids) ... ok
+test_post_rejects_invalid_input (test_api.StudentApiTests.test_post_rejects_invalid_input) ... ok
+test_post_rejects_non_json_body (test_api.StudentApiTests.test_post_rejects_non_json_body) ... ok
+test_put_invalid_input_returns_400 (test_api.StudentApiTests.test_put_invalid_input_returns_400) ... ok
+test_put_missing_student_returns_404 (test_api.StudentApiTests.test_put_missing_student_returns_404) ... ok
+test_put_updates_student (test_api.StudentApiTests.test_put_updates_student) ... ok
+test_each_threshold_belongs_to_the_higher_grade (test_grading.TestBoundaryValues.test_each_threshold_belongs_to_the_higher_grade) ... ok
+test_lowest_and_highest_valid_marks (test_grading.TestBoundaryValues.test_lowest_and_highest_valid_marks) ... ok
+test_one_below_each_threshold_drops_a_grade (test_grading.TestBoundaryValues.test_one_below_each_threshold_drops_a_grade) ... ok
+test_nan_is_rejected (test_grading.TestInvalidValues.test_nan_is_rejected) ... ok
+test_non_numeric_marks_raise_validation_error (test_grading.TestInvalidValues.test_non_numeric_marks_raise_validation_error) ... ok
+test_out_of_range_marks_raise_value_error (test_grading.TestInvalidValues.test_out_of_range_marks_raise_value_error) ... ok
+test_float_marks_are_supported (test_grading.TestNormalValues.test_float_marks_are_supported) ... ok
+test_typical_marks_map_to_expected_grades (test_grading.TestNormalValues.test_typical_marks_map_to_expected_grades) ... ok
+test_invalid_or_missing_mode_returns_400 (test_processing.TestProcessEndpoint.test_invalid_or_missing_mode_returns_400) ... ok
+test_every_mode_returns_all_four_jobs (test_processing.TestProcessingModes.test_every_mode_returns_all_four_jobs) ... ok
+test_grade_job_uses_snapshot_mark (test_processing.TestProcessingModes.test_grade_job_uses_snapshot_mark) ... ok
+test_sequential_takes_about_four_delays (test_processing.TestProcessingModes.test_sequential_takes_about_four_delays) ... ok
+test_threaded_and_asyncio_overlap_the_waiting (test_processing.TestProcessingModes.test_threaded_and_asyncio_overlap_the_waiting) ... ok
+test_unknown_mode_raises (test_processing.TestProcessingModes.test_unknown_mode_raises) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 2.500s
+
+OK
